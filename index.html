@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Horizon black hole guide</title>
+<meta name="claude:search" content="A three-page field guide to black holes: basics, types and why they matter. Has a clickable anatomy diagram and a mass slider showing event horizon size. Dark with amber accents.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* layout: one centred column, ruled sections, diagrams in cards */
+:root{--bg:#080403;--card:#100b08;--line:#26201d;--cream:#f3ede0;--muted:#ada293;--acc:#f0b357;--hot:#e46b35;--ink:#130c05;color-scheme:dark;
+--serif:'Instrument Serif',Georgia,serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--muted);font:18px/1.62 var(--sans)}
+.wrap{max-width:720px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;min-height:56px;font-size:13px}
+nav a{color:var(--muted);text-decoration:none}nav a[aria-current]{color:var(--cream)}
+.brand{display:flex;gap:8px;align-items:center;margin-right:auto;font:20px var(--serif);color:var(--cream)!important}
+h1,h2,h3,b{font-family:var(--serif);font-weight:400;color:var(--cream);margin:0;text-wrap:balance}
+h1{font-size:clamp(64px,13vw,104px);line-height:.9;margin:24px 0}h1 em{color:var(--acc)}
+h2{font-size:clamp(36px,7vw,48px);line-height:1.1;margin:12px 0 20px}h3{font-size:25px;line-height:1.2;margin:8px 0 10px}
+p{margin:0 0 20px}strong{color:var(--cream);font-weight:400}
+.eyebrow{font:12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:0}
+section{padding:64px 0;border-top:1px solid var(--line)}.hero{border:0;padding:56px 0 0}
+.btns{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:32px}
+.btn{display:inline-block;font:500 14px var(--sans);padding:12px 22px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--cream);text-decoration:none;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+a{color:var(--cream)}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.art{display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px;font-size:13px;line-height:1.45}
+.stats b{display:block;font-size:28px;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;margin:0 0 16px;min-width:0}.card p:last-child{margin:0}.card p{font-size:16px}.card .eyebrow{font-size:11px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.part{transition:opacity .3s}svg.picked .part{opacity:.28}svg.picked .part.on{opacity:1}
+input[type=range]{width:100%;accent-color:var(--acc);margin:12px 0 4px}
+.ends{display:flex;justify-content:space-between;font:11px var(--mono)}
+output{display:block;font:48px/1.2 var(--serif);color:var(--acc);overflow-wrap:anywhere}
+.tl{list-style:none;padding:0;margin:0}.tl li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}.tl span{font:14px/2 var(--mono);color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:48px 0;font-size:14px}footer a{display:block;text-decoration:none;margin-top:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}</style>
+<header><nav class="wrap" aria-label="Main"><a class="brand" href="#basics"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><circle cx="13" cy="10" r="7" fill="none" stroke="#f0b357" stroke-width="2"/><ellipse cx="13" cy="10" rx="13" ry="1.4" fill="#fbe3a4"/></svg>Horizon</a><a data-v="basics" href="#basics">Basics</a><a data-v="types" href="#types">Types</a><a data-v="significance" href="#significance">Why they matter</a></nav></header>
+<main class="wrap"><div id="v-basics"><section class="hero"><p class="eyebrow">A field guide to black holes</p><h1>Where<br>gravity <em>wins</em>.</h1>
+<p>A black hole is a region of space where so much matter is packed so tightly that nothing, not even light, can escape its pull. This guide explains what they are, the kinds we know of, and why they shape the universe.</p>
+<div class="btns"><a class="btn main" href="#types">Explore the types →</a><button class="btn" id="start">Start with the basics</button></div><svg class="art" viewBox="0 0 390 360" role="img" aria-label="Black hole with a glowing disk"><defs>
+<radialGradient id="g"><stop offset="0" stop-color="#8a3816"/><stop offset=".5" stop-color="#5c2410" stop-opacity=".75"/><stop offset="1" stop-color="#080403" stop-opacity="0"/></radialGradient>
+<linearGradient id="r" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#de6432"/><stop offset=".55" stop-color="#f0b357"/><stop offset="1" stop-color="#fce8a8"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="30" x2="360"><stop offset="0" stop-color="#de6432" stop-opacity="0"/><stop offset=".15" stop-color="#e46b35"/><stop offset=".5" stop-color="#fde6a6"/><stop offset=".85" stop-color="#e46b35"/><stop offset="1" stop-color="#de6432" stop-opacity="0"/></linearGradient>
+<linearGradient id="h" x1="0" x2="0" y1="0" y2="1"><stop offset=".2" stop-color="#f0b357" stop-opacity="0"/><stop offset=".5" stop-color="#f0b357" stop-opacity=".4"/><stop offset=".8" stop-color="#f0b357" stop-opacity="0"/></linearGradient>
+<filter id="b" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<circle cx="195" cy="180" r="175" fill="url(#g)"/><circle cx="195" cy="180" r="80" fill="url(#r)" filter="url(#b)"/>
+<circle cx="195" cy="180" r="70" fill="#000" stroke="#f5c377"/><circle cx="195" cy="180" r="69" fill="url(#h)"/>
+<rect x="30" y="176" width="330" height="8" fill="url(#d)" filter="url(#b)"/></svg></section>
+<section class="stats"><div><b>100 million</b><span>black holes estimated in the Milky Way alone</span></div><div><b>4.3 million Suns</b><span>mass of Sagittarius A*, at our galaxy’s centre</span></div><div><b>1,560 light-years</b><span>to Gaia BH1, the nearest one known</span></div><div><b>2019</b><span>the year humanity first photographed one</span></div></section>
+<section id="what"><p class="eyebrow">The basics</p><h2>What is a black hole?</h2><p>Not a hole, and not empty. A black hole is what remains when gravity overwhelms every other force.</p>
+<p>Everything with mass bends the space and time around it. The more mass you pack into a small space, the steeper that bend becomes. To leave Earth you need to travel at about 11 km per second. To leave the surface of the Sun, about 618.</p>
+<p><strong>A black hole is the point where that escape speed passes the speed of light.</strong> Since nothing travels faster than light, nothing that crosses the boundary can come back, including light itself. That is why it looks black.</p>
+<p>Albert Einstein’s general theory of relativity predicted them in 1915, though Einstein himself doubted they could exist. Today the evidence is overwhelming: we have watched stars whip around them, detected the ripples from their collisions, and photographed their shadows.</p>
+<p>A black hole is also surprisingly simple. It can be fully described by just three numbers: its mass, its spin and its electric charge.</p></section>
+<section><p class="eyebrow">Anatomy</p><h2>The parts of a black hole</h2><p>Choose a part to see where it sits and what it does.</p><div class="card" style="padding:0"><svg id="dia" class="art picked" viewBox="0 0 358 358" role="img" aria-label="Diagram of the parts of a black hole">
+<g class="part" data-p="4" fill="#80602c"><path d="M168 28h22l-7.500 112h-7zM175.500 218h7l7.500 111h-22z"/></g>
+<path class="part" data-p="3" d="M45.500 179a133.500 29 0 0 1 267 0" fill="none" stroke="#8a3820" stroke-width="13"/>
+<circle cx="179" cy="179" r="39" fill="#000"/>
+<path class="part" data-p="3" d="M45.500 179a133.500 29 0 0 0 267 0" fill="none" stroke="#b04c28" stroke-width="13" opacity=".8"/>
+<circle class="part on" data-p="1" cx="179" cy="179" r="39" fill="none" stroke="#f0b357" stroke-width="2.500"/>
+<circle class="part" data-p="2" cx="179" cy="179" r="58.500" fill="none" stroke="#c4a76c" stroke-width="1.500" stroke-dasharray="4 5"/>
+<circle class="part" data-p="0" cx="179" cy="179" r="4.500" fill="#f3ede0"/></svg></div><div class="chips" id="chips"></div><article class="card" aria-live="polite"><p class="eyebrow" id="pk"></p><h3 id="pn"></h3><p id="pt"></p></article></section>
+<section><p class="eyebrow">Formation</p><h2>How a black hole is born</h2><p>Most black holes begin as the death of a very large star.</p>
+<article class="card"><p class="eyebrow">01</p><h3>A giant star runs out of fuel</h3><p>A star is a balancing act: fusion pushes outward, gravity pulls inward. In stars more than about 20 times the mass of the Sun, the fuel eventually runs out and the outward push stops.</p></article>
+<article class="card"><p class="eyebrow">02</p><h3>The core collapses</h3><p>With nothing to hold it up, the core falls in on itself in less than a second. The outer layers rebound in a supernova that can briefly outshine an entire galaxy.</p></article>
+<article class="card"><p class="eyebrow">03</p><h3>Gravity wins completely</h3><p>If the leftover core is heavier than roughly three Suns, no known force can stop the collapse. It shrinks past its own event horizon and a black hole is born.</p></article>
+<p>That is one route. The giant black holes at the centres of galaxies grew differently, and some may date from the first moments of the universe. <a href="#types">See all the types</a>.</p></section>
+<section><p class="eyebrow">Try it</p><h2>How small would it have to be?</h2><p>Anything can become a black hole if it is squeezed small enough. Slide the mass to see how small.</p>
+<div class="card"><label for="mass">Mass being squeezed</label><h3 id="ml"></h3><input type="range" id="mass" min="-5.52" max="9.81" step="any" value="0"><div class="ends"><span>Planet</span><span>Star</span><span>Galaxy core</span></div>
+<div class="chips" id="presets"></div><p>Radius of its event horizon</p><output id="rad" for="mass"></output><p><strong id="cmp"></strong></p><p style="font-family:var(--mono)">r = 2GM / c²</p><p>Squeeze any mass inside this radius and it becomes a black hole. Double the mass and the radius doubles too.</p></div></section>
+<section><p class="eyebrow">Common mix-ups</p><h2>Four things people get wrong</h2>
+<article class="card"><p class="eyebrow">Myth</p><h3>Black holes suck everything in like a vacuum cleaner.</h3><p>From far away, a black hole pulls no harder than any other object of the same mass. Swap the Sun for a black hole of equal mass and Earth would keep orbiting exactly as before, only colder and darker.</p></article>
+<article class="card"><p class="eyebrow">Myth</p><h3>The Sun will become a black hole one day.</h3><p>It is far too small. In about five billion years the Sun will swell into a red giant and then fade into a white dwarf roughly the size of Earth.</p></article>
+<article class="card"><p class="eyebrow">Myth</p><h3>Black holes are holes.</h3><p>They are the opposite: an enormous amount of matter packed into a tiny region. The name describes how they look, since no light comes back out.</p></article>
+<article class="card"><p class="eyebrow">Myth</p><h3>Nothing ever comes out of a black hole.</h3><p>Stephen Hawking showed in 1974 that black holes should very slowly leak energy, now called Hawking radiation. For real black holes it is far too faint to measure, but over unimaginable timescales they should evaporate.</p></article></section></div><div id="v-types" hidden><section class="hero" style="padding-bottom:32px"><p class="eyebrow">Types</p><h2>Types of black holes</h2><p>They are grouped mainly by mass, from a few Suns to tens of billions.</p></section>
+<section><article class="card"><p class="eyebrow">About 3 to 100 Suns</p><h3>Stellar</h3><p>Left behind when a massive star collapses.</p><p>Example: Cygnus X-1</p></article>
+<article class="card"><p class="eyebrow">About 100 to 100,000 Suns</p><h3>Intermediate</h3><p>The missing middle. They are hard to find, and may be the seeds of larger black holes.</p><p>Example: the remnant of GW190521</p></article>
+<article class="card"><p class="eyebrow">100,000 to tens of billions of Suns</p><h3>Supermassive</h3><p>Found at the centres of large galaxies.</p><p>Example: Sagittarius A*, at the centre of the Milky Way</p></article>
+<article class="card"><p class="eyebrow">Hypothetical</p><h3>Primordial</h3><p>They may have formed in the first moments of the universe. None has been found yet.</p></article></section>
+<section><p class="eyebrow">Spin and charge</p><h2>Four mathematical descriptions</h2>
+<article class="card"><p class="eyebrow">No spin, no charge</p><h3>Schwarzschild</h3><p>The simplest case: a perfectly round horizon.</p></article>
+<article class="card"><p class="eyebrow">Spinning, no charge</p><h3>Kerr</h3><p>It drags space around with it. Real black holes are expected to be close to this.</p></article>
+<article class="card"><p class="eyebrow">Charged, no spin</p><h3>Reissner–Nordström</h3><p>Possible on paper. Large objects in space are expected to carry very little charge.</p></article>
+<article class="card"><p class="eyebrow">Spinning and charged</p><h3>Kerr–Newman</h3><p>The most general of the four.</p></article></section></div><div id="v-significance" hidden><section class="hero" style="padding-bottom:32px"><p class="eyebrow">Significance</p><h2>Why black holes matter</h2><p>Six reasons they are central to how we understand the universe.</p></section><section><article class="card"><p class="eyebrow">01</p><h3>They shape galaxies</h3><p>A central black hole’s mass tracks the mass of the stars around it. Its jets and winds can heat or clear gas, which affects where new stars form.</p></article><article class="card"><p class="eyebrow">02</p><h3>They test Einstein</h3><p>Stars orbiting Sagittarius A* and the shadow of M87* match general relativity so far.</p></article><article class="card"><p class="eyebrow">03</p><h3>They opened a new astronomy</h3><p>Since 2015, detectors have picked up gravitational waves from merging black holes that give off no light.</p></article><article class="card"><p class="eyebrow">04</p><h3>They power the brightest objects</h3><p>Gas falling in releases far more energy than nuclear fusion. This is what powers quasars.</p></article><article class="card"><p class="eyebrow">05</p><h3>They point to missing physics</h3><p>The information paradox clashes with quantum theory and is a clue towards quantum gravity.</p></article><article class="card"><p class="eyebrow">06</p><h3>They trace cosmic history</h3><p>Giant black holes seen less than a billion years after the Big Bang suggest the first structures grew quickly.</p></article></section><section><p class="eyebrow">Timeline</p><h2>From idea to image</h2><ul class="tl"><li><span>1783</span><div>John Michell proposes “dark stars” whose gravity traps light.</div></li><li><span>1916</span><div>Karl Schwarzschild finds the first black hole solution to Einstein’s equations.</div></li><li><span>1971</span><div>Cygnus X-1 becomes the first strong black hole candidate.</div></li><li><span>2015</span><div>LIGO detects gravitational waves from two merging black holes.</div></li><li><span>2019</span><div>The Event Horizon Telescope releases the image of M87*.</div></li><li><span>2020</span><div>The Nobel Prize in Physics honours black hole research.</div></li><li><span>2022</span><div>The first image of Sagittarius A* is released.</div></li></ul></section></div></main>
+<footer><div class="wrap"><p><b style="font-size:24px">Horizon</b></p><p>A field guide to the darkest objects in the universe. Figures are rounded and reflect published measurements from NASA, ESA, LIGO and the Event Horizon Telescope.</p><a href="#basics">Basics</a><a href="#types">Types</a><a href="#significance">Why they matter</a></div></footer>
+<script>
+const $=s=>document.querySelector(s), views=['basics','types','significance'];
+function route(){let v=location.hash.slice(1);if(!views.includes(v))v='basics';
+ views.forEach(n=>$('#v-'+n).hidden=n!==v);
+ document.querySelectorAll('nav a[data-v]').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',route);route();
+$('#start').onclick=()=>$('#what').scrollIntoView();
+const parts=[['Singularity','The centre','Where general relativity says density becomes infinite. Physicists take this as a sign the theory is incomplete.'],
+['Event horizon','The point of no return','Not a solid surface, but a boundary in space. Cross it and every possible path leads inward. To escape you would need to travel faster than light, which nothing can.'],
+['Photon sphere','Light in orbit','At 1.5 times the horizon radius of a non-spinning black hole, light can circle it. The orbit is unstable.'],
+['Accretion disk','Infalling matter','Gas spiralling inward heats to millions of degrees and glows. It is often what gives a black hole away.'],
+['Relativistic jets','Beams from the poles','Some black holes launch narrow streams of particles at close to light speed. They start outside the horizon.']];
+function pick(i){[$('#pn').textContent,$('#pk').textContent,$('#pt').textContent]=parts[i];
+ document.querySelectorAll('.part').forEach(e=>e.classList.toggle('on',+e.dataset.p===i));
+ [...$('#chips').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+const mk=(box,label,fn)=>{const b=document.createElement('button');b.className='btn';b.textContent=label;b.onclick=fn;$(box).append(b)};
+parts.forEach((p,i)=>mk('#chips',p[0],()=>pick(i)));pick(1);
+const fmt=n=>n.toLocaleString('en-US',{maximumSignificantDigits:3});
+function size(km){if(km<1e-5*1000)return[fmt(km*1e6)+' mm','About the size of a marble'];
+ if(km<1)return[fmt(km*1000)+' m','Smaller than a small town'];
+ const c=km<100?'About the size of a city':km<7000?'Up to the size of a planet':km<7e5?'Bigger than Earth, smaller than the Sun':km<1.5e8?'Bigger than the Sun':'Wider than Earth’s orbit';
+ return[(km<1e6?fmt(km)+' km':km<1e9?fmt(km/1e6)+' million km':fmt(km/1e9)+' billion km'),c]}
+function upd(){const m=10**+$('#mass').value;
+ $('#ml').textContent=(m<0.01?fmt(m/3.003e-6)+' × the mass of Earth':m<1e6?fmt(m)+' × the mass of the Sun':m<1e9?fmt(m/1e6)+' million Suns':fmt(m/1e9)+' billion Suns');
+ [$('#rad').textContent,$('#cmp').textContent]=size(2.953*m)}
+$('#mass').oninput=upd;
+[['Earth',3.003e-6],['The Sun',1],['Cygnus X-1',21],['Sagittarius A*',4.3e6],['M87*',6.5e9]].forEach(([n,m])=>mk('#presets',n,()=>{$('#mass').value=Math.log10(m);upd()}));upd();
+</script>
+</html>
